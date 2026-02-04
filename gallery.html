@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>@sarang</title>
+  <link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+
+  <div class="back">
+    <a href="sarang.html" class="back-btn">홈</a>
+  </div>
+    <div id="toast" class="toast">복사됨!</div>
+
+  <!-- ✅ 상단 인스타 스타일 프로필 바 (좌: 프로필 / 우: 연결된 계정) -->
+  <div class="top-profile">
+    <!-- 왼쪽: 프로필 -->
+    <div class="top-left">
+      <img src="images/profile.png" alt="프로필" class="top-avatar" id="topProfileImg">
+      <div class="top-userinfo">
+        <div class="top-username">@sarang</div>
+        <div class="top-sub">게시물 3 · 팔로워 1.2K</div>
+      </div>
+    </div>
+
+    <!-- 오른쪽: 연결된 계정 -->
+    <div class="top-right">
+      <div class="linked-title">연결된 계정</div>
+      <div class="linked-accounts">
+        <a href="https://instagram.com" target="_blank" class="sns-btn">📸 Instagram</a>
+        <a href="https://x.com/gimsala36635934" target="_blank" class="sns-btn">🐦 Twitter</a>
+        <a href="https://www.reddit.com/user/kimsarang0910/" target="_blank" class="sns-btn">👽 Reddit</a>
+      </div>
+    </div>
+  </div>
+  
+
+  <div class="gallery">
+  <div class="item" data-title="작품 1" data-desc="첫 번째 작품">
+    <img src="images/img2.png" alt="작품 1">
+    <div class="overlay">작품 1</div>
+  </div>
+
+  <div class="item" data-title="작품 2" data-desc="두 번째 작품">
+    <img src="images/img3.png" alt="작품 2">
+    <div class="overlay">작품 2</div>
+  </div>
+
+  <div class="item" data-title="작품 3" data-desc="세 번째 작품">
+    <img src="images/img4.png" alt="작품 3">
+    <div class="overlay">작품 3</div>
+  </div>
+
+  <div class="item" data-title="작품 4" data-desc="첫 번째 작품">
+    <img src="images/img5.png" alt="작품 4">
+    <div class="overlay">작품 4</div>
+  </div>
+
+  <div class="item" data-title="영상 1" data-desc="첫 번째 영상">
+    <video src="videos/video.mp4" muted loop playsinline preload="metadata" poster="thumbnail/picture2.png"></video>
+    <div class="overlay">영상 1</div>
+  </div>
+
+  <div class="item" data-title="영상 2" data-desc="두 번째 영상">
+  <video src="videos/video2.mp4" muted loop playsinline preload="metadata" poster="thumbnail/picture.png"></video>
+  <div class="overlay">영상 2</div>
+</div>
+
+
+
+  <!-- 새 게시물 추가할 때 이렇게 복붙 -->
+  <!--
+  <div class="item" data-title="작품 4" data-desc="네 번째 작품">
+    <img src="images/img5.png" alt="작품 4">
+    <div class="overlay">작품 4</div>
+  </div>
+  -->
+</div>
+
+
+  <!-- 🔍 상단 프로필 이미지 확대 모달 -->
+  <div class="profile-image-modal" id="profileImageModal">
+    <span class="close" id="closeProfileImage">×</span>
+    <div class="profile-image-wrap">
+      <img src="images/profile.png" id="profileImageBig" class="profile-image-big">
+    </div>
+  </div>
+
+  <!-- ========================= -->
+  <!-- ✅ 게시물 클릭 시 뜨는 릴스 모달 (복구됨) -->
+  <!-- ========================= -->
+  <div class="modal" id="modal">
+    <span class="close" id="closeBtn">×</span>
+
+    <div class="reels-container">
+      <img class="modal-img" id="modalImg">
+      <video class="modal-video" id="modalVideo" controls></video>
+
+      <!-- 왼쪽 아래 정보 -->
+      <div class="reels-info">
+        <div class="profile" id="openProfile">
+          <img class="avatar" id="reelsAvatar" src="images/profile.png" alt="프로필">
+          <div class="username" id="reelsUsername">@sarang</div>
+        </div>
+        <div class="text">
+          <div class="title" id="reelsTitle">작품 제목</div>
+          <div class="desc" id="reelsDesc">작품 설명이 여기에 표시됩니다.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 우측 액션 UI -->
+    <div class="reels-actions">
+      <button class="action-btn" id="likeBtn">❤️ <span id="likeCount">0</span></button>
+      <div class="action-static" id="commentBtn">💬 <span id="commentCount">0</span></div>
+      <div class="action-static" id="shareBtn">🔁 <span id="shareCount">0</span></div>
+    </div>
+
+    <button class="nav prev" id="prevBtn">‹</button>
+    <button class="nav next" id="nextBtn">›</button>
+  </div>
+
+  <!-- 댓글 모달 -->
+  <div class="comment-modal" id="commentModal">
+    <div class="comment-box">
+      <h3>댓글</h3>
+      <div class="comments">
+        <div class="comment"><b>@user1</b> 멋져요!</div>
+        <div class="comment"><b>@user2</b> 분위기 좋다</div>
+        <div class="comment"><b>@user3</b> 👍</div>
+      </div>
+      <button id="closeComment">닫기</button>
+    </div>
+  </div>
+
+  <!-- 기존 스크립트 -->
+  <script src="gallery.js"></script>
+
+  <!-- ✅ 상단 프로필 확대용 스크립트 -->
+  <script>
+    const topProfileImg = document.getElementById("topProfileImg");
+    const profileImageModal = document.getElementById("profileImageModal");
+    const closeProfileImage = document.getElementById("closeProfileImage");
+
+    if (topProfileImg && profileImageModal && closeProfileImage) {
+      topProfileImg.addEventListener("click", () => {
+        profileImageModal.style.display = "flex";
+      });
+
+      closeProfileImage.addEventListener("click", () => {
+        profileImageModal.style.display = "none";
+      });
+
+      profileImageModal.addEventListener("click", (e) => {
+        if (e.target === profileImageModal) {
+          profileImageModal.style.display = "none";
+        }
+      });
+    }
+  </script>
+
+</body>
+</html>
